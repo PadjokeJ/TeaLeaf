@@ -30,7 +30,6 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-
 public class TeaPotBlock extends BlockWithEntity implements BlockEntityProvider {
     public static final MapCodec<TeaPotBlock> CODEC = createCodec(TeaPotBlock::new);
     public static final DirectionProperty FACING = HorizontalFacingBlock.FACING;
@@ -44,7 +43,8 @@ public class TeaPotBlock extends BlockWithEntity implements BlockEntityProvider 
 
     public TeaPotBlock(Settings settings) {
         super(settings);
-        this.setDefaultState((BlockState) ((BlockState) ((BlockState) this.stateManager.getDefaultState()).with(FACING, Direction.NORTH)));
+        this.setDefaultState((BlockState) ((BlockState) ((BlockState) this.stateManager.getDefaultState()).with(FACING,
+                Direction.NORTH)));
     }
 
     @Override
@@ -94,7 +94,6 @@ public class TeaPotBlock extends BlockWithEntity implements BlockEntityProvider 
         builder.add(FACING);
     }
 
-
     /* BLOCK ENTITY */
     @Override
     public BlockRenderType getRenderType(BlockState state) {
@@ -102,20 +101,21 @@ public class TeaPotBlock extends BlockWithEntity implements BlockEntityProvider 
     }
 
     @Override
-    protected ActionResult onUse(BlockState state, World world, BlockPos pos,
-                                 PlayerEntity player, BlockHitResult hit) {
+    protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
         Hand hand = player.getActiveHand();
         if (!world.isClient) {
             if (world.getBlockEntity(pos) instanceof TeapotBlockEntity teapotBlockEntity) {
                 if (player.getStackInHand(hand).getItem() == Items.WATER_BUCKET && teapotBlockEntity.hasWater == 0) {
-                    player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player, new ItemStack(Items.BUCKET)));
+                    player.setStackInHand(hand,
+                            ItemUsage.exchangeStack(player.getStackInHand(hand), player, new ItemStack(Items.BUCKET)));
                     teapotBlockEntity.addWater();
 
                     world.playSound(null, pos, SoundEvents.ITEM_BUCKET_EMPTY, SoundCategory.BLOCKS, 1.0f, 1.0f);
                     return ActionResult.SUCCESS;
                 }
                 if (player.getStackInHand(hand).getItem() == Items.BUCKET && teapotBlockEntity.hasWater == 1) {
-                    player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player, new ItemStack(Items.WATER_BUCKET)));
+                    player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player,
+                            new ItemStack(Items.WATER_BUCKET)));
                     teapotBlockEntity.removeWater();
 
                     world.playSound(null, pos, SoundEvents.ITEM_BUCKET_FILL, SoundCategory.BLOCKS, 1.0f, 1.0f);
@@ -124,26 +124,36 @@ public class TeaPotBlock extends BlockWithEntity implements BlockEntityProvider 
                 if (player.getStackInHand(hand).getItem() == ModItems.TEA_CUP && teapotBlockEntity.teaResult > 0) {
                     switch (teapotBlockEntity.teaResult) {
                         case 1:
-                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player, new ItemStack(ModItems.ACACIA_TEA)));
+                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player,
+                                    new ItemStack(ModItems.ACACIA_TEA)));
                             break;
                         case 2:
-                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player, new ItemStack(ModItems.BIRCH_TEA)));
+                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player,
+                                    new ItemStack(ModItems.BIRCH_TEA)));
                             break;
                         case 3:
-                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player, new ItemStack(ModItems.DARK_OAK_TEA)));
+                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player,
+                                    new ItemStack(ModItems.DARK_OAK_TEA)));
                             break;
                         case 4:
-                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player, new ItemStack(ModItems.JUNGLE_TEA)));
+                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player,
+                                    new ItemStack(ModItems.JUNGLE_TEA)));
                             break;
                         case 5:
-                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player, new ItemStack(ModItems.MANGROVE_TEA)));
+                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player,
+                                    new ItemStack(ModItems.MANGROVE_TEA)));
                             break;
                         case 6:
-                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player, new ItemStack(ModItems.OAK_TEA)));
+                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player,
+                                    new ItemStack(ModItems.OAK_TEA)));
                             break;
                         case 7:
-                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player, new ItemStack(ModItems.SPRUCE_TEA)));
+                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player,
+                                    new ItemStack(ModItems.SPRUCE_TEA)));
                             break;
+                        case 9:
+                            player.setStackInHand(hand, ItemUsage.exchangeStack(player.getStackInHand(hand), player,
+                                    new ItemStack(ModItems.CHERRY_TEA)));
                     }
 
                     world.playSound(null, pos, SoundEvents.ITEM_BOTTLE_FILL, SoundCategory.BLOCKS, 1.0f, 1.0f);
@@ -183,6 +193,10 @@ public class TeaPotBlock extends BlockWithEntity implements BlockEntityProvider 
                         teapotBlockEntity.addTealeaf(7);
                         yield true;
                     }
+                    case "tealeaf:cherry_tea_leaf" -> {
+                        teapotBlockEntity.addTealeaf(9);
+                        yield true;
+                    }
                     default -> false;
                 };
                 if (!player.getAbilities().creativeMode && hasLeafItem) {
@@ -201,7 +215,8 @@ public class TeaPotBlock extends BlockWithEntity implements BlockEntityProvider 
 
     @Nullable
     @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state,
+                                                                  BlockEntityType<T> type) {
         return validateTicker(type, ModBlockEntities.TEAPOT, TeapotBlockEntity::tick);
     }
 

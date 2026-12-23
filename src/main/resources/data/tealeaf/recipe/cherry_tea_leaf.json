@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:cherry_leaves"
+    }
+  ],
+  "result": {
+    "id": "tealeaf:cherry_tea_leaf",
+    "count": 9
+  }
+}
