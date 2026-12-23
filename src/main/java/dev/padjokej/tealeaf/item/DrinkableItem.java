@@ -1,6 +1,7 @@
 package dev.padjokej.tealeaf.item;
 
 import net.minecraft.component.DataComponentTypes;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsage;
@@ -23,17 +24,13 @@ public class DrinkableItem extends ConsumableItem {
     @Override
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         ItemStack heldStack = user.getStackInHand(hand);
-        if (heldStack.get(DataComponentTypes.FOOD) != null) {
-            if (user.canConsume(heldStack.get(DataComponentTypes.FOOD).canAlwaysEat())) {
-                user.setCurrentHand(hand);
+        user.setCurrentHand(hand);
 
-                return TypedActionResult.consume(heldStack);
-            } else {
-                return TypedActionResult.fail(heldStack);
-            }
-        }
+        return TypedActionResult.consume(heldStack);
+    }
 
-        return ItemUsage.consumeHeldItem(world, user, hand);
+    public int getMaxUseTime(ItemStack stack, LivingEntity user) {
+        return 32;
     }
 
 }

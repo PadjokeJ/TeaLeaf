@@ -29,9 +29,7 @@ public class ConsumableItem extends Item {
 
         ItemStack container = stack.getRecipeRemainder();
 
-        if (stack.get(DataComponentTypes.FOOD) != null) {
-            super.finishUsing(stack, world, user);
-        } else if (user instanceof PlayerEntity player) {
+        if (user instanceof PlayerEntity player) {
             if (player instanceof ServerPlayerEntity serverPlayer) {
                 Criteria.CONSUME_ITEM.trigger(serverPlayer, stack);
             }
